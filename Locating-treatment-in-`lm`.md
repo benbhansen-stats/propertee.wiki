@@ -65,7 +65,3 @@ If either
 
 then we'll require `adopters()` to be found in the formula of the model being
 passed to `as.DirectAdjusted()`.
-
-## Renamed treatment variables
-
-Special note: 
