@@ -13,10 +13,17 @@
 
 ## Notes
 
-All input types can optionally include `NA`, either in the direct treatment variable, or as the result of the dichotomization.
+All input types can optionally include `NA`, either in the direct treatment
+variable, or as the result of the dichotomization.
 
-If `has_binary_treatment()` column is `FALSE`, Design will require a `dichotomization` before weights can be created. Note that in general `has_binary_treatment()` will return `TRUE` in the cases above, or in any case when there exists a dichotomization.
+If `has_binary_treatment()` column is `FALSE`, Design will require a
+`dichotomization` before weights can be created. Note that in general
+`has_binary_treatment()` will return `TRUE` in the cases above, or in any case
+when there exists a dichotomization.
 
-- *: Factor levels are always `character`; we convert them to `numeric` if possible otherwise leave as `character`.
-- **: Warning on conditionals can be disabled with `options(flexida_warn_on_conditional_treatment = FALSE)`.
-- ***: Attempts to converts to `numeric`; if successful follows rules as general `numeric`. 
+- *: Factor levels are always `character`; we convert them to `numeric` if
+  possible otherwise leave as `character`.
+- **: Warning on conditionals can be disabled with
+  `options(flexida_warn_on_conditional_treatment = FALSE)`.
+- ***: Attempts to converts to `numeric`; if successful follows rules as general
+  `numeric`.
