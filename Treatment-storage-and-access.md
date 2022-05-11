@@ -4,7 +4,7 @@
 | `numeric` 0/1 only | `numeric` | `TRUE` | No |
 | `numeric` (anything besides 0/1)  | `numeric` | `FALSE`  | No |
 | `factor` or `ordinal` with only 0/1 levels | `numeric` | `TRUE`  | Yes |
-| `factor` or `ordinal` with numeric<sup>*</sup> levels besides just 0/1 | `numeric`  | `TRUE` | Yes |
+| `factor` or `ordinal` with numeric<sup>*</sup> levels besides just 0/1 | `numeric`  | `FALSE` | Yes |
 | `factor` or `ordinal` with string levels | `character` | `FALSE`  | Yes |
 | `character` | `character` | `FALSE`  | Yes |
 | `logical` | `logical` | `TRUE` |  No |
