@@ -52,6 +52,10 @@ In this scenario, the user can just enter the treatment variable name and
 `as.DirectAdjusted()` will locate it by searching for names (instead of position
 as it currently operates).
 
+Additionally, `as.DirectAdjusted()` is going to gain a `by` argument for
+situations where the treatment variable exists in `data2` but under a different
+name. 
+
 ## Scenario 2
 
 If either
@@ -64,6 +68,4 @@ passed to `as.DirectAdjusted()`.
 
 ## Renamed treatment variables
 
-Special note: `as.DirectAdjusted()` is going to gain a `by` argument for
-situations where the treatment variable exists in `data2` but under a different
-name. This obviously only comes into play in Scenario 1.
+Special note: 
