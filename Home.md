@@ -6,8 +6,8 @@
 
 ## Code
 
-[Finding `data` and `Design`](finding-data-and-design)
+[Finding `data` and `Design`](Finding-`data`-and-`Design`)
 
 [Treatment storage and access](treatment-storage-and-access)
 
-[Storing `WeightedDesign` in `lm` objects](storing-weighteddesign-in-lm-objects)
+[Storing `WeightedDesign` in `lm` objects](Storing-`WeightedDesign`-in-`lm`-objects)
