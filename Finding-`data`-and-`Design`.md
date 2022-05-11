@@ -1,5 +1,3 @@
-# Automatica locating of `data` and `Design`
-
 There are three classes of functions which could enter into the final `lm` call
 that come from flexida:
 

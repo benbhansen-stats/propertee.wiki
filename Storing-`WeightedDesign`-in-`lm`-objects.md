@@ -1,5 +1,3 @@
-# Notes on storing extra data in `lm` objects
-
 We are using a trick (oversight?) in the `lm` code in order to keep the weights
 in the `lm` call as `WeightedDesign` (and if included, the offset from `cov_adj`
 as `SandwichLayer`). Jotting down some notes here about how/why this works in
