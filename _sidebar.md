@@ -11,3 +11,5 @@
 [Treatment storage and access](treatment-storage-and-access)
 
 [Storing `WeightedDesign` in `lm` objects](Storing-`WeightedDesign`-in-`lm`-objects)
+
+[Locating treatment in `lm`](Locating-treatment-in-`lm`)
