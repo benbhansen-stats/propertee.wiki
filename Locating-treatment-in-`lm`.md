@@ -34,6 +34,14 @@ be entered in the `lm` in place of the treatment variable. `adopters()` will
 identify the treatment variable in the `Design` and expand it to `data2` as
 appropriate.
 
+```
+mod <- lm(y ~ adopters(), data = data2, weights = ate(des))
+```
+
+`adopters()` will locate the data automatically (similar to how `ate()`/`ett()`
+work currently.) If the model has our weights or `cov_adj()` in `offset=`, then
+it will also locate the `Design` automatically as well; failing that it can
+optionally take a `design=` argument.
 
 ## Scenario 1
 
@@ -41,7 +49,8 @@ appropriate.
 2. the treatment exists in `data2`
 
 In this scenario, the user can just enter the treatment variable name and
-`as.DirectAdjusted()` will locate it.
+`as.DirectAdjusted()` will locate it by searching for names (instead of position
+as it currently operates).
 
 ## Scenario 2
 
