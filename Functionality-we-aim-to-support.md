@@ -13,8 +13,8 @@ Outputs don't need to align precisely w/ parallel `lmitt()` outputs.  In particu
 The following should work with `lmitt.formula()`:
 - parallel versions of each of above `lm()` commands
 - `lmitt(y~adopters(des), absorb=TRUE, <...>)`  (absorbs any blocking variables from the Design into treatment assignment variable)
-- `lmitt(y~sgrp + sgrp:adopters(des), absorb=F, <...>)` (where `sgrp` is factor)
-- `lmitt(y~sgrp + sgrp:adopters(), absorb=F, weights=ett(des), <...>)`  (This and form above absorbs `sgrp` into interactions of  assignment and subgroup dummies, does not absorb Design variables) 
+- `lmitt(y~sgrp + sgrp:adopters(des), absorb=FALSE, <...>)` (where `sgrp` is factor)
+- `lmitt(y~sgrp + sgrp:adopters(), absorb=FALSE, weights=ett(des), <...>)`  (This and form above absorbs `sgrp` into interactions of  assignment and subgroup dummies, does not absorb Design variables) 
 
 ## `vcovDA()`
 
