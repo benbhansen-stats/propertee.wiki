@@ -1,8 +1,3 @@
-## Theory
-
-[Use cases](Use-cases)
-
-[Fixed effects/precision weights](Fixed-effects-precision-weights)
 
 ## Code
 
@@ -13,3 +8,11 @@
 [Storing `WeightedDesign` in `lm` objects](Storing-`WeightedDesign`-in-`lm`-objects)
 
 [Locating treatment in `lm`](Locating-treatment-in-`lm`)
+
+[Functionality we aim to support]
+
+## Theory
+
+[Use cases](Use-cases)
+
+[Fixed effects/precision weights](Fixed-effects-precision-weights) (largely outdated)
