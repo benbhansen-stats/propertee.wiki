@@ -13,3 +13,5 @@
 [Storing `WeightedDesign` in `lm` objects](Storing-`WeightedDesign`-in-`lm`-objects)
 
 [Locating treatment in `lm`](Locating-treatment-in-`lm`)
+
+[Functionality we aim to support](Functionality-we-aim-to-support)
