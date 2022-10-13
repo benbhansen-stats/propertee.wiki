@@ -1,0 +1,1 @@
+* `lmitt(y ~ 1 + sbgrp,...)` to support estimating both a single main effect and separate subgroup effects.
