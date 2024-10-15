@@ -15,4 +15,4 @@
 
 [Use cases](Use-cases)
 
-[Fixed effects/precision weights](Fixed-effects-precision-weights) (largely outdated)
+[Fixed effects & overlap weights](Fixed-effects-&-overlap-weights)
