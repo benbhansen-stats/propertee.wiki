@@ -6,14 +6,16 @@ Let *Z*/*z* be a binary treatment variable, let $s$ range over strata and let $\
 
 ### Facts relating to options for fast/clean emulation of stratum fixed effects  
 
-a. Let `z_tilde` be the residual of a regression of the (binary) treatment variable on the fixed effects -- z with those fixed effects *absorbed*. Let `olw(des)` return overlap weights. Without clustering or case weights, the z-coeffs in `lm(y ~ z + stratum_fixed_effects)`, `lm(y ~ ztilde -1)` and `lm(y ~ z, weights=olw(des))` are all the same.  
+a. Let `z_tilde` be the residual of a regression of the (binary) treatment variable on the fixed effects -- z with those fixed effects *absorbed*. Let `olp(des)` return overlap weights. Without clustering or case weights, the z-coeffs in `lm(y ~ z + stratum_fixed_effects)`, `lm(y ~ ztilde -1)` and `lm(y ~ z, weights=olp(des))` are all the same.  
 
-b. With clustering and/or case weights, let `z_tilde` be the residual of a weighted regression of the treatment variable on the fixed effects.  Then the z-coeff in `lm(y ~ z + stratum_fixed_effects, weights=w)` and the z-tilde coeff in `lm(y ~ ztilde, weights=w)` are the same; call this the one-way fixed effects estimator.  However, in general the one-way fixed effects estimate differ from the z-coeff of `lm(y ~ z, weights=w*olw(des))`. 
+b. With clustering and/or case weights, let `z_tilde` be the residual of a weighted regression of the treatment variable on the fixed effects.  Then the z-coeff in `lm(y ~ z + stratum_fixed_effects, weights=w)` and the z-tilde coeff in `lm(y ~ ztilde, weights=w)` are the same; call this the one-way fixed effects estimator.  However, in general the one-way fixed effects estimate differ from the z-coeff of `lm(y ~ z, weights=w*olp(des))`. 
 
-c. With or without clustering and/or case weights, the one-way fixed effects estimate calculates differences of weighted means within strata, then averages these together using weights proportional to $n_s\hat{\pi}_s(1-\hat{\pi}_s)$, where $\hat{\pi}_s = (\sum_s w_i)^{-1}\sum_s w_i z_i$. Equivalently, it figures differences of weighted marginal means under treatment and under control, where the weights are proportional to $(1-\hat{\pi}_s)w_s$ if $z_i=1$ $i \in s$ and $0 < \sum_s w_i z_i < \sum_s w_i$; to $\hat{\pi}_s w_s$ if $z_i=0$, $i \in s$ and $0 < \sum_s w_i z_i < \sum_s w_i$; and are 0 for $i\in s$ with   
-$\sum_s w_i z_i = 0$ or $\sum_s w_i$.
+c. With or without clustering and/or case weights, the one-way fixed effects estimate calculates differences of weighted means within strata, then averages these together using weights proportional to $n_s\hat{\pi}_s(1-\hat{\pi}_s)$, where $\hat{\pi}_s = (\sum_s w_i)^{-1}\sum_s w_i z_i$. Equivalently, it figures differences of weighted marginal means under treatment and under control, where the weights are proportional to: 
+- $(1-\hat{\pi}_s)w_i$ if $z_i=1$, $i \in s$ and $0 < \sum_s w_i z_i < \sum_s w_i$; 
+- $\hat{\pi}_s w_i$ if $z_i=0$, $i \in s$ and $0 < \sum_s w_i z_i < \sum_s w_i$; and 
+- 0 if  $i\in s$ and either $\sum_s w_i z_i = 0$ or $\sum_s w_i z_i = \sum_s w_i$.
 
-For lack of a better term, call "one-way fixed effects weighting" the weighting scheme just above. The form of the weights is similar to that overlap weighting, where the weights are proportional to $(1-\pi_s)w_s$ if *z*=1 and to $\pi_s w_s$ if *z*=0. Differences include the facts that:
+Call this "*one-way fixed effects weighting*," unless/until we think of a better term. The form of the weights is similar to that overlap weighting, where the weights are proportional to $(1-\pi_s)w_s$ if *z*=1 and to $\pi_s w_s$ if *z*=0, and where the weight on $i \in s$ is 0 if either $\bar{z}_s=0$ or $\bar{z}_s=1$. Differences include the facts that:
 - overlap weights are determined by the study design, without reference to $(w_i:i)$, whereas one-way fixed effects weights depend on both the $w$'s and the realized configuration of $z$s; 
 - overlap weighting allows strata to contribute even when $\sum_s w_i z_i = 0$ or $\sum_s w_i$, as might occur in aggregate data settings when $w_i$ represents frequencies of a minority subgroup;
 - Even if $E[\hat{\pi}_i]=\pi_i$, it doesn't follow that $E[\sum_s(1-Z_i)\hat{\pi}_ic_i]$ equals $E[\sum_s(1-Z_i)\pi_ic_i]=\sum_s(1-\pi_i)\pi_ic_i$.  One-way fixed effects weighted averages differ in expected value from overlap-weighted averages. 
@@ -21,14 +23,14 @@ For lack of a better term, call "one-way fixed effects weighting" the weighting 
 ### Conjectures
 
 
-d. Under modest moment conditions on $w$, the overlap-weighted Hajek estimator of treatment effect, ie z-coeff from `lm(y ~ z, weights=w*olw(des))`, is consistent for the sample average treatment effect with overlap weighting. (In the sense of $\hat{\tau}_n - \tau_n = o_P(1)$.)
+d. Under modest moment conditions on $w$, the overlap-weighted Hajek estimator of treatment effect, ie z-coeff from `lm(y ~ z, weights=w*olp(des))`, is consistent for the sample average treatment effect with overlap weighting. (In the sense of $\hat{\tau}_n - \tau_n = o_P(1)$.)
 e. Similar moment conditions do not make fixed effect estimator consistent for the overlap-weighted SATE. (XW & BH have counterexamples.)  
-f. Under modest moment conditions on $w$, the overlap-weighted control group mean, ie intercept from `lm(y ~ 1, weights = w*olw(des), subset=(z==0))`, is consistent for the sample mean potential response to treatment, as figured with overlap weighting. 
+f. Under modest moment conditions on $w$, the overlap-weighted control group mean, ie intercept from `lm(y ~ 1, weights = w*olp(des), subset=(z==0))`, is consistent for the sample mean potential response to treatment, as figured with overlap weighting. 
 g. Similar conditions do not make the fixed effect weighted estimator of the control group (treatment group) consistent for the overlap-weighted average potential response to control (or treatment, resp.).   
 
 ## UI 
 
-- `olw()` could have synonyms `olp()` and `overlap_weights()`.
+- `olp()` could have synonyms `olw()` and `overlap_weights()`.
 
 ### Fixed effects can't be implemented as another weighting scheme
 
