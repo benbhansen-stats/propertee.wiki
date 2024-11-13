@@ -3,7 +3,7 @@ This document is to specify how we are storing various documents. They can fall 
 | Type                   | Appears on CRAN | Appears on Website | Folder               | Additional Steps                                                                                   |
 |------------------------|-----------------|--------------------|----------------------|-----------------------------------------------------------------------------------------------------|
 | **Vignettes**          | Yes             | Yes               | vignettes           | Add an entry to [_pkgdown.yml](https://github.com/benbhansen-stats/propertee/blob/main/_pkgdown.yml).                                                                            |
-| **Articles**           | No              | Yes               | vignettes           | Add an entry to [_pkgdown.yml](https://github.com/benbhansen-stats/propertee/blob/main/_pkgdown.yml). Add entries to [.Rbuildignore](https://github.com/benbhansen-stats/propertee/blob/main/.Rbuildignore) to exclude relevant files from CRAN                                     |
+| **Articles**           | No              | Yes               | vignettes           | Add an entry to [_pkgdown.yml](https://github.com/benbhansen-stats/propertee/blob/main/_pkgdown.yml). Add entries to [.Rbuildignore](https://github.com/benbhansen-stats/propertee/blob/main/.Rbuildignore) to exclude relevant files from CRAN.<sup>1</sup>                                    |
 | **Developer Documents**| No              | No                | developer_docs|    |
 
 
