@@ -26,19 +26,32 @@ If `has_binary_treatment()` column is `FALSE`, Design will require a
 `has_binary_treatment()` will return `TRUE` in the cases above, or in any case
 when there exists a dichotomization.
 
-## Units of Assignment
+## Units of Assignment/Blocks/Forcing
 
-|inputs                |uoa1_storage |uoa2_storage |
+Note that these are all treated the same.
+
+|inputs    |storage   |
+|:---------|:---------|
+|numeric   |numeric   |
+|factor    |character |
+|ordered   |character |
+|character |character |
+
+|inputs                |storage 1 |storage 2 |
 |:---------------------|:------------|:------------|
 |numeric + numeric     |integer      |integer      |
-|numeric + factor      |integer      |integer      |
-|factor + numeric      |integer      |integer      |
-|factor + factor       |integer      |integer      |
+|numeric + factor      |character    |character    |
 |numeric + character   |character    |character    |
+|numeric + ordered     |character    |character    |
+|factor + numeric      |character    |character    |
+|factor + factor       |character    |character    |
+|factor + character    |character    |character    |
+|factor + ordered      |character    |character    |
 |character + numeric   |character    |character    |
-|character + character |character    |character    |
-|ordered + factor      |integer      |integer      |
-|factor + ordered      |integer      |integer      |
-|logical + numeric     |integer      |integer      |
-|numeric + logical     |integer      |integer      |
 |character + factor    |character    |character    |
+|character + character |character    |character    |
+|character + ordered   |character    |character    |
+|ordered + numeric     |character    |character    |
+|ordered + factor      |character    |character    |
+|ordered + character   |character    |character    |
+|ordered + ordered     |character    |character    |
