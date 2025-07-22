@@ -3,7 +3,7 @@
 
 [Finding `data` and `Design`](Finding-`data`-and-`Design`)
 
-[Treatment storage and access](treatment-storage-and-access)
+[Treatment & study structure storage and access](Structure-storage-and-access)
 
 [Storing `WeightedDesign` in `lm` objects](Storing-`WeightedDesign`-in-`lm`-objects)
 
